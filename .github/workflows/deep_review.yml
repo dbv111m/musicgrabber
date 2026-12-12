@@ -36,8 +36,11 @@ jobs:
           else
             BASE="$BASE_INPUT"
           fi
-          echo "REVIEving $BASE -> ${{ github.sha }}"
-          git branch -f deep-review-base "$BASE"
+          if git rev-parse --verify --quiet "$BASE" >/dev/null 2>&1; then REF="$BASE";
+          elif git rev-parse --verify --quiet "origin/$BASE" >/dev/null 2>&1; then REF="origin/$BASE";
+          else REF="$BASE"; fi
+          echo "REVIEving $REF -> ${{ github.sha }}"
+          git branch -f deep-review-base "$REF"
           git branch -f deep-review-head "${{ github.sha }}"
           git push --force origin deep-review-base deep-review-head
 
