@@ -61,14 +61,14 @@ jobs:
             -e OPENAI_API_BASE="https://tooken.club/v1" \
             -e CONFIG.MODEL="${{ inputs.model }}" \
             -e CONFIG__MODEL="${{ inputs.model }}" \
-            -e CONFIG.CUSTOM_MODEL_MAX_TOKENS="128000" \
-            -e CONFIG__CUSTOM_MODEL_MAX_TOKENS="128000" \
+            -e CONFIG.CUSTOM_MODEL_MAX_TOKENS="900000" \
+            -e CONFIG__CUSTOM_MODEL_MAX_TOKENS="900000" \
             -e CONFIG.REASONING_EFFORT="high" \
             -e CONFIG__REASONING_EFFORT="high" \
             -e CONFIG.ADDITIONAL_REASONING_EFFORT_MODELS="openai/gpt-6.2-sol" \
             -e CONFIG__ADDITIONAL_REASONING_EFFORT_MODELS="openai/gpt-6.2-sol" \
             -e CONFIG.PUBLISH_OUTPUT="true" \
-            -e PR_REVIEWER.EXTRA_INSTRUCTIONS="Глубокое ревью всего кода: безопасность, корректность, утечки ресурсов, ошибки обработки, качество API. Пиши по-русски." \
+            -e PR_REVIEWER.EXTRA_INSTRUCTIONS="Полное ревью ВСЕЙ кодовой базы Music Grabber. Главная цель: сделать репозиторий НАМНОГО легче и проще. Проверь и дай конкретные рекомендации: 1) зависимости от браузеров (chromium/playwright/headless) и yt-dlp — что заменить лёгкими HTTP-клиентами или убрать совсем; 2) тяжёлые и неиспользуемые зависимости (импорт без использования, дубли функциональности между source-модулями); 3) архитектурные упрощения: лишние абстракции, мёртвый код, файлы-кандидаты на удаление. Для каждой рекомендации укажи файл, что именно убрать/заменить и ожидаемый эффект (размер образа, память, строки кода). Пиши по-русски." \
             pragent/pr-agent@sha256:efc0620032694a336ab3d66720fed59507f5098c0a403244e200b1d976538007 \
             --pr_url "$PR_URL" review
 
