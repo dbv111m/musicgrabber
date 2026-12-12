@@ -439,7 +439,7 @@ MusicGrabber включает Telegram бота для поиска и загр�
 
 3. **Добавьте токен бота**
    ```env
-   TELEGRAM_BOT_TOKEN=8618035807:AAHYJEJUg-qAQvH5ZFjSvOw7CzGO8wTVFAw
+   TELEGRAM_BOT_TOKEN=<ваш_токен_от_BotFather>
    ```
 
 4. **Запустите**

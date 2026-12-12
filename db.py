@@ -1375,6 +1375,9 @@ def init_db():
                        user_id, created_at
                 FROM watched_playlists
                 """)
+            # Сироты: треки, чей playlist_id не пережил копию (UNIQUE-конфликты
+            # при INSERT OR IGNORE) — иначе после DROP останутся висячие строки
+            conn.execute("DELETE FROM watched_playlist_tracks WHERE playlist_id NOT IN (SELECT id FROM watched_playlists_new)")
             conn.execute("DROP TABLE watched_playlists")
             conn.execute("ALTER TABLE watched_playlists_new RENAME TO watched_playlists")
 
@@ -1411,6 +1414,8 @@ def init_db():
                    user_id, created_at
             FROM watched_artists
             """)
+            # Сироты: треки артистов, не переживших копию (см. плейлисты выше)
+            conn.execute("DELETE FROM watched_artist_tracks WHERE artist_id NOT IN (SELECT id FROM watched_artists_new)")
             conn.execute("DROP TABLE watched_artists")
             conn.execute("ALTER TABLE watched_artists_new RENAME TO watched_artists")
 

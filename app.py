@@ -2056,6 +2056,13 @@ def get_preview_url(http_request: Request, video_id: str, source: str = "youtube
         if source in DIRECT_PREVIEW_SOURCES:
             if not url:
                 raise HTTPException(status_code=400, detail=f"{source.capitalize()} preview requires url parameter")
+            # Same trust boundary as the URL_BASED_SOURCES branch below:
+            # a client-supplied URL must pass the doorman even when we
+            # hand it straight to the browser (deep review 2026-12-12).
+            try:
+                validate_source_url(source, url)
+            except ValueError as e:
+                raise HTTPException(status_code=400, detail=str(e))
             return {"url": url, "video_id": video_id}
 
         if source in MONOCHROME_PREVIEW_SOURCES:
@@ -2250,6 +2257,7 @@ def search_stream(request: SearchRequest, http_request: Request):
     user_id = getattr(http_request.state, "user_id", None)
 
     def _event_lines():
+        total_results = 0
         try:
             for ev in _search_all_events(
                 request.query,
@@ -2261,12 +2269,14 @@ def search_stream(request: SearchRequest, http_request: Request):
             ):
                 if ev["type"] == "source" and ev["status"] == "done":
                     ev = {**ev, "results": [project_search_result(r) for r in ev["results"]]}
+                    total_results += len(ev["results"])
                 elif ev["type"] == "done":
                     search_token = None
                     try:
-                        # result_count is informational on the log row; the client
-                        # already counted what it rendered, so a rough total is fine.
-                        search_token = _log_search(request.query, 0, source=source, user_id=user_id)
+                        # Фактическое число результатов, отданных клиенту:
+                        # статистика считает успешными поиски с result_count > 0
+                        # (deep review 2026-12-12: всегда писался 0).
+                        search_token = _log_search(request.query, total_results, source=source, user_id=user_id)
                     except Exception as log_error:
                         print(f"search log error: {log_error}")
                     parked = [
@@ -3115,6 +3125,13 @@ def stream_job_file(job_id: str, http_request: Request):
         raise HTTPException(status_code=404, detail="Job not found")
 
     job = dict(row)
+    # Не отдавать файл для незавершённой/очищенной задачи: иначе
+    # check_duplicate ниже подберёт дубликат чужой загрузки
+    # (deep review 2026-12-12).
+    if job.get("file_deleted"):
+        raise HTTPException(status_code=410, detail="File has been deleted")
+    if job.get("status") not in ("completed", "completed_with_errors"):
+        raise HTTPException(status_code=409, detail="Job has no downloadable file yet")
     artist = job.get("artist", "")
     title = job.get("title", "")
     if not title:
