@@ -32,7 +32,7 @@ jobs:
           git config user.name "deep-review-bot"
           git config user.email "noreply@users.noreply.github.com"
           if [ -z "$BASE_INPUT" ]; then
-            BASE=$(git describe --tags --abbrev=0)
+            BASE=$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)
           else
             BASE="$BASE_INPUT"
           fi
