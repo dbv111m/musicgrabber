@@ -63,7 +63,6 @@ jobs:
             -e OPENAI.API_BASE="https://tooken.club/v1" \
             -e OPENAI_API_BASE="https://tooken.club/v1" \
             -e LITELLM_DROP_PARAMS="true" \
-
             -e CONFIG.MODEL="${{ inputs.model }}" \
             -e CONFIG__MODEL="${{ inputs.model }}" \
             -e CONFIG.CUSTOM_MODEL_MAX_TOKENS="900000" \
