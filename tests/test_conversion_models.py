@@ -62,3 +62,5 @@ def test_settings_update_writes_under_the_current_key_only():
 def test_unset_conversion_field_stays_out_of_a_settings_patch():
     """Otherwise every settings save would quietly rewrite the conversion mode."""
     assert "default_convert_audio" not in SettingsUpdate(audio_format="flac").model_dump(exclude_unset=True)
+
+# lightening-scan-117

@@ -103,3 +103,5 @@ def test_untyped_remix_is_still_discovered(fetch_singles):
 
 def test_no_release_appearances_does_not_browse_track_guests(fetch_singles):
     assert fetch_singles([]) == []
+
+# lightening-scan-98

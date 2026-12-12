@@ -48,3 +48,5 @@ def test_track_card_keeps_using_deezers_track_endpoint(monkeypatch):
     assert url == "https://images.test/track.jpg"
     assert calls[-1][0] == coverart.DEEZER_SEARCH_URL
     assert 'track:"Power Glove"' in calls[-1][1]["q"]
+
+# lightening-scan-112

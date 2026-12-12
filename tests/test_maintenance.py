@@ -260,3 +260,5 @@ def test_the_periodic_sweep_still_times_out_a_silent_download(fresh_db):
     _add_job("dead1", "downloading", quiet_seconds=db.STALE_JOB_TIMEOUT + 60)
     db.cleanup_stale_jobs()
     assert _job("dead1")[:2] == ("failed", "Timed out (no progress)")
+
+# lightening-scan-119

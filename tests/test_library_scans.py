@@ -406,3 +406,5 @@ def test_late_unauthorised_response_preserves_new_session():
         })().catch(error => { console.error(error); process.exitCode = 1; });
     '''
     subprocess.run([node, '-e', script], check=True, capture_output=True, text=True)
+
+# lightening-scan-69

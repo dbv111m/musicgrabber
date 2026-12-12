@@ -82,3 +82,5 @@ def tidy_up(api, base_url, job_id, timeout=180):
             break
         time.sleep(3)
     api.delete(f"{base_url}/api/jobs/{job_id}/file", timeout=10)
+
+# lightening-scan-111

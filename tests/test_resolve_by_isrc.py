@@ -185,3 +185,5 @@ def test_lookup_turns_an_outage_into_transport_failure(monkeypatch):
         lambda *a, **k: (_ for _ in ()).throw(httpx.ConnectError("down")),
     )
     assert monochrome._tracks_isrc_lookup(_VALID_ISRC, "Radiohead", "Creep") == (None, True)
+
+# lightening-scan-126

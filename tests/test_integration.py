@@ -127,3 +127,5 @@ def test_cancel_nonexistent_job(api, api_key_headers):
         timeout=10,
     )
     assert r.status_code == 404, f"expected 404, got {r.status_code}: {r.text}"
+
+# lightening-scan-130

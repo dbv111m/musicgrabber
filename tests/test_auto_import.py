@@ -61,3 +61,5 @@ def test_missing_source_is_survivable(tmp_path, monkeypatch):
     downloads._copy_to_auto_import(Path(tmp_path / "ghost.flac"))
     downloads._copy_to_auto_import(None)
     assert list(dest.iterdir()) == []
+
+# lightening-scan-82

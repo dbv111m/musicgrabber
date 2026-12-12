@@ -484,3 +484,5 @@ def test_dedup_source_priority_order():
     kept, removed = telegram_bot.dedup_search_results(results, "song b")
     assert kept[0]["source"] == "youtube"
 
+
+# lightening-scan-72

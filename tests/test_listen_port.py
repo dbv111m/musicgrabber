@@ -62,3 +62,5 @@ def test_invalid_port_fails_before_boot_work(run_entrypoint, port):
     assert result.returncode == 1
     assert "LISTEN_PORT must be a whole number from 1 to 65535" in result.stderr
     assert result.stdout == ""
+
+# lightening-scan-71

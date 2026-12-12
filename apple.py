@@ -477,3 +477,5 @@ def _walk_for_tracks(obj, _seen=None, _depth=0) -> list[str]:
             _walk_for_tracks(item, _seen, _depth + 1)
 
     return _seen
+
+# lightening-scan-20

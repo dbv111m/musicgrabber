@@ -96,3 +96,5 @@ def test_round_trip_normalises_quiet_flac(tmp_path, monkeypatch):
         capture_output=True, text=True,
     )
     assert probe.stdout.strip() == "44100"
+
+# lightening-scan-56

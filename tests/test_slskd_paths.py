@@ -295,3 +295,5 @@ def test_an_artist_does_not_keep_a_trailing_underscore():
 def test_nonsense_in_gives_nothing_out_rather_than_an_exception():
     assert parse_slskd_path("")["artist"] == ""
     assert parse_slskd_path("\\\\\\")["artist"] == ""
+
+# lightening-scan-78

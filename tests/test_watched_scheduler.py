@@ -157,3 +157,5 @@ def test_mutation_wake_helpers_signal_their_scheduler(monkeypatch):
     wa.wake_artist_scheduler()
     assert playlist_event.signalled
     assert artist_event.signalled
+
+# lightening-scan-121

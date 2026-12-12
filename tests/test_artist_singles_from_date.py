@@ -159,3 +159,5 @@ def test_the_api_refuses_a_nonsense_date_rather_than_storing_it(api, base_url):
         assert mine["from_date"] == _SAFE_DATE, "a refused update still changed the row"
     finally:
         api.delete(f"{base_url}/api/watched-artists/{artist_id}", timeout=10)
+
+# lightening-scan-59

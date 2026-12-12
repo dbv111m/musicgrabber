@@ -1057,3 +1057,5 @@ def search_youtube(query: str, limit: int) -> list[dict]:
     except Exception as e:
         print(f"YouTube search error: {e}")
         return []
+
+# lightening-scan-23

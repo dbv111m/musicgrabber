@@ -139,3 +139,5 @@ def test_job_allowlist_uses_playlist_for_manual_candidate(monkeypatch):
     monkeypatch.setattr(downloads, "db_conn", fake_db_conn)
 
     assert downloads.get_job_source_allowlist("job-1") == {"soundcloud", "monochrome"}
+
+# lightening-scan-139

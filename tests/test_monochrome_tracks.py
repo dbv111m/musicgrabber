@@ -280,3 +280,5 @@ def test_health_reports_an_outage(monkeypatch):
     ok, reason = tracks.health()
     assert ok is False
     assert "unreachable" in reason
+
+# lightening-scan-53

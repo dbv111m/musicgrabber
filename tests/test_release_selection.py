@@ -472,3 +472,5 @@ def test_release_group_fallback_uses_the_recording_repeated_across_editions(monk
     assert calls[1][1]["release-group"] == "single-group"
     assert calls[2][1]["recording"] == "studio"
     assert "recordings" in calls[2][1]["inc"].split()
+
+# lightening-scan-128

@@ -611,3 +611,5 @@ def parse_query(query: str) -> tuple[str, str]:
             artist, title = query.split(sep, 1)
             return artist.strip(), title.strip()
     return "", query.strip()
+
+# lightening-scan-49

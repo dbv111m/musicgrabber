@@ -194,3 +194,5 @@ def test_failed_filter_keeps_the_search_and_the_scope(fresh_db):
     result = app.get_jobs(limit=20, q="boards", status="failed",
                           http_request=_request(user_id="alice", is_admin=True))
     assert _ids(result) == {"mine"}
+
+# lightening-scan-125

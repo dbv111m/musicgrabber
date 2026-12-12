@@ -16,3 +16,5 @@ def test_zvu4no_download_hostname_is_recognised():
     assert zvu4no.is_zvu4no_url("https://data.zvu4it.org/download-track/example.mp3")
     assert not zvu4no.is_zvu4no_url("https://data.zvu4no.org/download-track/example.mp3")
     assert not zvu4no.is_zvu4no_url("https://zvu4it.org.example.com/download-track/example.mp3")
+
+# lightening-scan-85

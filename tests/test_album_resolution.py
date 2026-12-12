@@ -296,3 +296,5 @@ def test_missing_inputs_short_circuit(artist, album, titles):
     monochrome = _import_monochrome_or_skip()
 
     assert _run(monochrome, artist, album, titles, _blues_and_hope()) == {}
+
+# lightening-scan-79

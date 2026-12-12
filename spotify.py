@@ -216,3 +216,5 @@ def fetch_spotify_playlist_via_browser(
         )
         print(f"Spotify browser extracted {len(tracks)}/{detected_total} tracks (partial)")
     return result
+
+# lightening-scan-36

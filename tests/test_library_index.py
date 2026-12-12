@@ -885,3 +885,5 @@ def test_paths_under_declines_for_a_directory_outside_the_index(index, library, 
     index.reconcile(library, probe=Probe())
 
     assert index.paths_under(tmp_path / "somewhere-else") is None
+
+# lightening-scan-115

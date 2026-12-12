@@ -207,3 +207,5 @@ def _walk(obj, seen: list[str], depth: int) -> None:
     elif isinstance(obj, list):
         for item in obj:
             _walk(item, seen, depth + 1)
+
+# lightening-scan-28

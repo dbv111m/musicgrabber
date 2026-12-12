@@ -2427,3 +2427,5 @@ def log_source_attempt(
             conn.commit()
     except Exception as e:
         print(f"Failed to log source attempt: {e}")
+
+# lightening-scan-50

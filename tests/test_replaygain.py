@@ -322,3 +322,5 @@ def test_album_pass_tolerates_a_missing_folder(monkeypatch):
     downloads._apply_album_replaygain("/nowhere/in/particular")
     downloads._apply_album_replaygain(None)
     downloads._apply_album_replaygain("")
+
+# lightening-scan-118

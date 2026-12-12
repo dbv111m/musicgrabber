@@ -102,3 +102,5 @@ def scan_storage(directories):
                 file_count += 1
                 seen.add(key)
     return {"storage_bytes": storage_bytes, "file_count": file_count}
+
+# lightening-scan-41

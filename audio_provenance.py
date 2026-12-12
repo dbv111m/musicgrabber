@@ -870,3 +870,5 @@ def get_audit_export(user_id: str | None, filters: dict | None = None) -> dict:
         },
         "files": [_decode_file_row(row) for row in rows],
     }
+
+# lightening-scan-38

@@ -311,3 +311,5 @@ def test_match_album_to_musicbrainz_propagates_unavailable(monkeypatch):
     monkeypatch.setattr(metadata, "search_release_groups", _boom)
     with pytest.raises(metadata.MusicBrainzUnavailable):
         metadata.match_album_to_musicbrainz("Daft Punk", "Discovery")
+
+# lightening-scan-66

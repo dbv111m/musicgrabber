@@ -359,3 +359,5 @@ def _get_album_release_mbid(job_id: str) -> str | None:
         return mbid or None
     except Exception:
         return None
+
+# lightening-scan-3

@@ -150,3 +150,5 @@ def test_fetch_playlist_bad_url(api, base_url):
     assert r.status_code in (400, 422, 404), (
         f"bad playlist URL returned unexpected status {r.status_code}"
     )
+
+# lightening-scan-70

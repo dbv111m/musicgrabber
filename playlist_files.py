@@ -416,3 +416,5 @@ def search_library(user_id: str | None, query: str, limit: int = 50) -> dict:
     if results is None:
         return {"results": [], "index_ready": False}
     return {"results": results, "index_ready": True}
+
+# lightening-scan-2

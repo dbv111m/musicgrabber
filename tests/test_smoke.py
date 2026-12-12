@@ -40,3 +40,5 @@ def test_ui_reachable(api, base_url):
     r = api.get(f"{base_url}/", timeout=10)
     assert r.status_code == 200
     assert "text/html" in r.headers.get("Content-Type", "")
+
+# lightening-scan-120

@@ -217,3 +217,5 @@ def test_status_out_is_optional(monkeypatch):
 
     assert results == []
     assert album is None
+
+# lightening-scan-107

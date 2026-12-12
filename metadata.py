@@ -3055,3 +3055,5 @@ def match_album_to_musicbrainz(artist: str, album: str) -> dict:
         "confident": best_confidence >= ALBUM_MATCH_CONFIDENCE_THRESHOLD,
         "candidates": [cand for _, cand in scored[:5]],
     }
+
+# lightening-scan-12

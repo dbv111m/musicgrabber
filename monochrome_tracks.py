@@ -260,3 +260,5 @@ def health() -> tuple[bool, str]:
     if not streaming:
         return False, detail
     return True, f"Monochrome tracks API answering at {base}, {detail}"
+
+# lightening-scan-18

@@ -130,3 +130,5 @@ def test_cookie_failure_gets_one_bounded_cookieless_cycle(monkeypatch):
     assert "--cookies" in calls[0]
     assert "--cookies" not in calls[1]
     assert len(calls) == 2
+
+# lightening-scan-138

@@ -28,3 +28,5 @@ def test_preview_identity_includes_source_and_source_url():
 def test_duplicate_in_flight_preview_is_not_started_again():
     assert "if (previewRequestKey === cacheKey) return;" in APP_JS
     assert APP_JS.count("previewIsActiveOrLoading(videoId, result)") >= 3
+
+# lightening-scan-131

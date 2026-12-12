@@ -171,3 +171,5 @@ def fetch_amazon_album_info(url: str) -> dict:
 
     print(f"Amazon album resolved: {data.get('artist')} - {data.get('album')}")
     return {"artist": data.get("artist"), "album": data.get("album")}
+
+# lightening-scan-24

@@ -213,3 +213,5 @@ def test_youtube_vocals_only_upload_is_fine_when_asked_for():
     _, breakdown = youtube._score_search_result_with_breakdown(
         "Adele - Hello (Acapella)", "Adele", query="Adele - Hello acapella")
     assert not any(b.startswith("vocals_only") for b in breakdown)
+
+# lightening-scan-127

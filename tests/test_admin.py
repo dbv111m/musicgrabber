@@ -88,3 +88,5 @@ def test_audio_audit_dry_run_json_export(api, base_url):
     assert "metadata" in report
     assert "files" in report
     assert "no audio files were renamed" in report["metadata"]["read_only_notice"].lower()
+
+# lightening-scan-74

@@ -198,3 +198,5 @@ def test_trash_playback_accepts_the_token(api, base_url, stream_token):
     )
     assert ok.status_code == 200
     assert ok.headers.get("content-type", "").startswith("audio/")
+
+# lightening-scan-87

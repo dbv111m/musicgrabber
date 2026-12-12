@@ -2078,3 +2078,5 @@ def test_bulk_playlist_still_waits_for_tracks_in_flight(bulk_playlist_db, monkey
 
     assert len(naps) == 1
     assert (tmp_path / "Mix.m3u").read_text(encoding="utf-8") == "#EXTM3U\nBand - Good.flac\n"
+
+# lightening-scan-81

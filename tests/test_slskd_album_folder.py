@@ -178,3 +178,5 @@ def test_soulseek_switched_off_never_searches(monkeypatch):
     )
 
     assert slskd.resolve_album_folder("Radiohead", "OK Computer", TITLES) is None
+
+# lightening-scan-113

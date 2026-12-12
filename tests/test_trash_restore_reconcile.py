@@ -190,3 +190,5 @@ def test_replace_uses_stable_track_identity_after_job_is_cleared(
     assert rebuilt and rebuilt[0][0][0] == "playlist-1"
     assert state == (None, None, None)
     assert result["track_hash"] == "stable-track"
+
+# lightening-scan-133

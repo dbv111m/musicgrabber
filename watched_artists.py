@@ -585,3 +585,5 @@ def start_artist_scheduler():
         _scheduler_running = True
 
     spawn_daemon_thread(watched_artist_scheduler)
+
+# lightening-scan-25

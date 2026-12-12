@@ -230,3 +230,5 @@ def test_fetch_playlist_unsupported_url(api, base_url):
     assert r.status_code in (400, 422), (
         f"unsupported URL should be rejected, got {r.status_code}"
     )
+
+# lightening-scan-141

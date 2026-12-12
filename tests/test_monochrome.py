@@ -466,3 +466,5 @@ def test_vocals_only_version_is_penalised_unless_asked_for(version):
     penalty, reason = monochrome._version_penalty(version, "Adele Hello")
     assert (penalty, reason) == (-45, "version_instrumental=-45")
     assert monochrome._version_penalty(version, f"Adele Hello {version}") == (0, None)
+
+# lightening-scan-63

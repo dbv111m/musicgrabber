@@ -549,3 +549,5 @@ def test_album_mode_bypasses_preflight_album_duplicate_check(monkeypatch):
             override_dir="/music/Albums/Artist/Album",
             skip_dupe_check=True,
         )
+
+# lightening-scan-99

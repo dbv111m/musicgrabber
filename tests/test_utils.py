@@ -373,3 +373,5 @@ def test_path_has_excluded_scan_dir_respects_root(tmp_path):
         Path("/volume1/#recycle/Music/Suede/Trash.flac"),
         root=Path("/volume1/#recycle/Music"),
     )
+
+# lightening-scan-103

@@ -565,3 +565,5 @@ def test_a_candidate_with_nothing_found_is_not_a_swap(upgrade):
 
 def test_an_unknown_candidate_is_an_error(upgrade):
     assert upgrades.perform_upgrade(None, 9999)["status"] == "error"
+
+# lightening-scan-60

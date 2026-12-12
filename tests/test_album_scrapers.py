@@ -141,3 +141,5 @@ def test_beatport_release_survives_pages_it_cannot_read(monkeypatch, html):
     assert beatport.fetch_beatport_release_info(
         "https://www.beatport.com/release/x/1"
     ) == {"artist": None, "album": None}
+
+# lightening-scan-54

@@ -726,3 +726,5 @@ def test_a_row_leads_with_the_artists_people_have_heard_of(monkeypatch):
 
     assert _names(discovery.similar_artists("Shaboozey")) == [
         "Jelly Roll", "Warren Zeiders", "Gareth", "Josh Ross"]
+
+# lightening-scan-116

@@ -542,3 +542,5 @@ def test_replaygain_settings_are_present_and_default_off():
         assert key in SETTINGS_SCHEMA, f"{key} missing from SETTINGS_SCHEMA"
         assert SETTINGS_SCHEMA[key]["default"] is False, f"{key} must be opt-in"
         assert key in SettingsUpdate.model_fields, f"{key} not writable via the API"
+
+# lightening-scan-65

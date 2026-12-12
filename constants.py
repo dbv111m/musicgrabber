@@ -479,3 +479,5 @@ UPDATE_CHECK_CHANGELOG_URL = "https://gitlab.com/g33kphr33k/musicgrabber/-/blob/
 UPDATE_CHECK_INTERVAL = 12 * 3600   # how long a successful answer is trusted (seconds)
 UPDATE_CHECK_RETRY = 3600           # how long to sulk after GitLab fails to answer (seconds)
 TIMEOUT_UPDATE_CHECK = 5
+
+# lightening-scan-43

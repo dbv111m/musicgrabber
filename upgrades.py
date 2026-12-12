@@ -1435,3 +1435,5 @@ def start_upgrade_scheduler():
             return
         _scheduler_running = True
     spawn_daemon_thread(upgrade_scan_scheduler)
+
+# lightening-scan-8

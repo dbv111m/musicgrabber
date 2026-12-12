@@ -115,3 +115,5 @@ def test_upgrades_still_uses_the_shared_tier_scale():
     assert upgrades.TIER_LOSSLESS == TIER_LOSSLESS
     assert upgrades.TIER_LOSSY_320 == TIER_LOSSY_320
     assert upgrades._kbps_to_tier is kbps_to_tier
+
+# lightening-scan-96

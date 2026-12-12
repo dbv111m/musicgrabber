@@ -245,3 +245,5 @@ def test_exact_mbid_match_never_inspects_live_annotation(metadata, monkeypatch):
         expected_recording_mbid="wanted-this-exact-one",
     )
     assert verdict == "ok"
+
+# lightening-scan-124

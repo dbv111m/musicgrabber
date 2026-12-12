@@ -94,3 +94,5 @@ def test_disabled_never_asks_gitlab(monkeypatch):
     assert status["enabled"] is False
     assert status["update_available"] is False
     assert calls == []
+
+# lightening-scan-100

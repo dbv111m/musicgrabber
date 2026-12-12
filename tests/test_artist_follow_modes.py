@@ -148,3 +148,5 @@ def test_albums_only_refresh_leaves_existing_single_counts_alone(fresh_db, monke
         ).fetchone()[0]
     assert count == 3
     assert stored == 3
+
+# lightening-scan-57

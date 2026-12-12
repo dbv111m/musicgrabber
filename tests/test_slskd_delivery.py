@@ -192,3 +192,5 @@ def test_verify_copy_agrees_when_the_copy_is_honest(a_download):
     verified, reason = slskd.verify_copy(source, dest)
 
     assert verified, reason
+
+# lightening-scan-108

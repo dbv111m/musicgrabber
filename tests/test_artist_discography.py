@@ -241,3 +241,5 @@ def test_pagination_advances_by_offset_and_sleeps_between_pages(monkeypatch):
     assert len(calls) == 2
     assert calls[1]["params"]["offset"] == 1
     assert slept == [1]
+
+# lightening-scan-68

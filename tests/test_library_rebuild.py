@@ -198,3 +198,5 @@ def test_a_symlinked_library_does_not_get_a_second_history_row(fresh_db, monkeyp
     _index_everything(link / "Singles")
     assert app._rebuild_library_index() == 0
     library_index.reset_for_tests()
+
+# lightening-scan-137

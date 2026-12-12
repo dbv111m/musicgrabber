@@ -121,3 +121,5 @@ def test_a_returning_track_loses_its_departure_mark(fresh_db, monkeypatch):
     counts = _counts(fresh_db)
     assert counts["tracked"] == len(UPSTREAM_NOW) + 1
     assert counts["departed"] == len(DEPARTED) - 1
+
+# lightening-scan-95

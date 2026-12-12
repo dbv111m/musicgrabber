@@ -323,3 +323,5 @@ def test_interrupted_running_scan_is_recovered(tmp_path, monkeypatch, audit_db):
     assert status["running"] is None
     assert status["last_failed"]["id"] == "interrupted"
     assert "interrupted" in status["last_failed"]["error"].lower()
+
+# lightening-scan-136

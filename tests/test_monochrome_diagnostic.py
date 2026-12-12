@@ -223,3 +223,5 @@ def test_resolver_trace_is_optional():
 
     sig = inspect.signature(monochrome._resolve_monochrome_stream_url)
     assert sig.parameters["trace"].default is None
+
+# lightening-scan-86

@@ -27,3 +27,5 @@ def test_malformed_source_journey_recovers_cleanly():
     assert _next_source_history("not-json", "youtube", "soundcloud") == [
         "youtube", "soundcloud"
     ]
+
+# lightening-scan-135

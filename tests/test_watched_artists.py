@@ -59,3 +59,5 @@ def test_watched_artist_crud(api, base_url):
 
     after = api.get(f"{base_url}/api/watched-artists", timeout=10).json()["artists"]
     assert artist_id not in [a["id"] for a in after]
+
+# lightening-scan-91

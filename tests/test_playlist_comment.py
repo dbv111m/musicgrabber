@@ -81,3 +81,5 @@ def test_mp3_writes_id3v1_trailer(tmp_path):
     with open(f, "rb") as fh:
         fh.seek(-128, 2)
         assert fh.read(3) == b"TAG", "expected an ID3v1 trailer"
+
+# lightening-scan-122

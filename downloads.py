@@ -6117,3 +6117,5 @@ def process_download(job_id: str, video_id: str, convert_audio: bool = True, sou
         # Whatever happened, this job's sandbox goes. A half-downloaded track
         # helps nobody, and leaving it would defeat the point of the isolation.
         _clear_staging_dir(staging)
+
+# lightening-scan-27

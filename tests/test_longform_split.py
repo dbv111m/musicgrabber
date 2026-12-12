@@ -194,3 +194,5 @@ class TestValidateSegments:
             {"title": "Track Two", "start_seconds": 100.0, "end_seconds": 200.0},
         ]
         assert validate_segments(segs, duration=200.0) is None
+
+# lightening-scan-142

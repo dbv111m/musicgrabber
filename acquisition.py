@@ -383,3 +383,5 @@ def rank_automatic_candidates(
         reverse=True,
     )
     return eligible, rejected
+
+# lightening-scan-35

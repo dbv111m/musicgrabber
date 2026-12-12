@@ -930,3 +930,5 @@ def get_available_sources() -> list[dict]:
         }
         for name, cfg in SOURCE_REGISTRY.items()
     ]
+
+# lightening-scan-42

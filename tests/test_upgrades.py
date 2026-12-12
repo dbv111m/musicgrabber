@@ -934,3 +934,5 @@ def test_a_cached_row_still_beats_the_index_to_it(monkeypatch, tmp_path):
     assert calls == {"probe": 0, "hash": 0}
     assert summary["skipped_unchanged"] == 1
     assert summary["from_index"] == 0
+
+# lightening-scan-61

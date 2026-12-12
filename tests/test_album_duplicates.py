@@ -119,3 +119,5 @@ def test_completed_album_replaces_historical_queued_label():
         "audio_file_count": 17,
         "expected_track_count": 17,
     }
+
+# lightening-scan-84

@@ -179,3 +179,5 @@ def test_featured_artist_suffix_leaves_ordinary_titles_alone():
 def test_featured_artist_suffix_ignores_a_dangling_plus():
     assert amazonpl._strip_featured_suffix("Something + ", "Someone") == "Something + "
     assert amazonpl._strip_featured_suffix(" + Someone", "Someone") == " + Someone"
+
+# lightening-scan-129

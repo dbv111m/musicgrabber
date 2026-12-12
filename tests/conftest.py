@@ -124,3 +124,5 @@ def is_single_user(config):
     disagreed and every multi-user path quietly skipped itself.
     """
     return not config.get("users_exist", False)
+
+# lightening-scan-110

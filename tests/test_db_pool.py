@@ -232,3 +232,5 @@ def test_concurrent_cold_start_never_exceeds_the_ceiling(monkeypatch, tmp_path):
 
     assert not errors
     assert db._db_pool_created <= 4
+
+# lightening-scan-106

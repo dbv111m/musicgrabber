@@ -914,3 +914,5 @@ def spawn_daemon_thread(target, *args, **kwargs) -> None:
     """Start a daemon thread for background work."""
     thread = threading.Thread(target=target, args=args, kwargs=kwargs, daemon=True)
     thread.start()
+
+# lightening-scan-47

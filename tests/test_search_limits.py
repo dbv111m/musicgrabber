@@ -252,3 +252,5 @@ def test_blocking_search_ranks_by_the_late_duration_score(monkeypatch):
     monkeypatch.setattr(search.servicecheck, "is_source_available", lambda name: True)
     results, _ = search.search_all("Queen - Bohemian Rhapsody", 10)
     assert [r["video_id"] for r in results] == ["right-length", "wrong-length"]
+
+# lightening-scan-90

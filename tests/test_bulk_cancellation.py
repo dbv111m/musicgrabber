@@ -106,3 +106,5 @@ def test_watched_playlist_cancellation_can_share_delete_transaction(fresh_db):
             "SELECT cancel_requested FROM bulk_imports WHERE id = 'watch-import'"
         ).fetchone()[0] == 1
         assert conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0] == 3
+
+# lightening-scan-83

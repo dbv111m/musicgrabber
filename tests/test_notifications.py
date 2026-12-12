@@ -128,3 +128,5 @@ def test_failure_notices_are_held_but_successes_still_go(monkeypatch):
         notifications.send_notification("single", "Track", status="completed")
     notifications.send_notification("error", "Track", status="failed", error="nope")
     assert sent == ["single", "error"]
+
+# lightening-scan-73

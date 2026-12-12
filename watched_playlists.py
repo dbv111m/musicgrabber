@@ -1886,3 +1886,5 @@ def start_scheduler():
         _scheduler_running = True
 
     spawn_daemon_thread(watched_playlist_scheduler)
+
+# lightening-scan-32

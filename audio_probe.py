@@ -167,3 +167,5 @@ def probe_file(path: Path) -> dict | None:
         "source_codec": source_codec,
         "source_bitrate_kbps": _digits_to_int(source_bitrate or ""),
     }
+
+# lightening-scan-6

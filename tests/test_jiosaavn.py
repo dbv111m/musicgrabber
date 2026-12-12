@@ -146,3 +146,5 @@ def test_health_fails_when_only_karaoke_comes_back(monkeypatch):
     ok, detail = jiosaavn.check_health()
     assert not ok
     assert "geo-filtered" in detail
+
+# lightening-scan-101

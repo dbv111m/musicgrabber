@@ -418,3 +418,5 @@ def test_restoring_from_quarantine_swaps_both_rows(monkeypatch, jobs_db, index, 
             "SELECT size_bytes FROM library_files WHERE relative_path = ?",
             ("Singles/Orbital/Halcyon.flac",),
         ).fetchone()[0] == original.stat().st_size
+
+# lightening-scan-80

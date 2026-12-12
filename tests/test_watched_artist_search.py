@@ -54,3 +54,5 @@ def test_musicbrainz_up_still_returns_results(fresh_db, monkeypatch):
     monkeypatch.setattr(app, "search_artist_mbid", lambda _name: found)
 
     assert app.search_watched_artist("Radiohead") == {"results": found}
+
+# lightening-scan-93

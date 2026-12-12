@@ -384,3 +384,5 @@ def test_refresh_skips_album_diff_when_toggle_is_off(fresh_db, monkeypatch):
     assert result["new_albums"] == 0
     assert result["albums_queued"] == 0
     assert _album_rows(fresh_db) == {}
+
+# lightening-scan-77

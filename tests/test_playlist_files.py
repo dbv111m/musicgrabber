@@ -148,3 +148,5 @@ def test_list_counts_missing_but_not_external(library):
     assert listed["Playlists/Mix.m3u"]["entries"] == 3
     assert listed["Playlists/Mix.m3u"]["missing"] == 1
     assert "Singles/Loose.m3u" in listed
+
+# lightening-scan-94

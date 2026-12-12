@@ -41,3 +41,5 @@ def test_login_lockout_response_shape(api, base_url, is_single_user):
     assert r.status_code in (401, 429)
     d = r.json()
     assert "detail" in d
+
+# lightening-scan-75

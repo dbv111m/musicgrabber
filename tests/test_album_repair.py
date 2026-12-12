@@ -453,3 +453,5 @@ def test_add_to_album_keeps_the_folder_year_out_of_the_album_tag(repair_library,
             "SELECT override_dir, album_name FROM jobs WHERE id = ?", (result["job_id"],)
         ).fetchone()
     assert (override_dir, album_name) == (str(target), expected)
+
+# lightening-scan-64

@@ -85,3 +85,5 @@ def get_update_status() -> dict:
     # A :dev build always carries the next version, so it is never behind a release.
     status["update_available"] = bool(latest and current and _version_tuple(latest) > current)
     return status
+
+# lightening-scan-21

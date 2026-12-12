@@ -241,3 +241,5 @@ def test_live_tidal_playlist_returns_more_than_fifty():
     result = tidal.fetch_tidal_playlist("425691bb-476f-44a8-bcbd-a932f4f65082")
     assert result["count"] > 50, "Tidal playlist truncated again"
     assert all(" - " in t for t in result["tracks"])
+
+# lightening-scan-140

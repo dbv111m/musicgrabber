@@ -264,3 +264,5 @@ def test_artist_leaves_moved_files_alone_when_disabled(fresh_db, monkeypatch, re
         assert conn.execute(
             "SELECT unresolved_tracks FROM watched_artists WHERE id = 'ar1'"
         ).fetchall()[0][0] == 1
+
+# lightening-scan-52

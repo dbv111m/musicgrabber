@@ -1216,3 +1216,5 @@ def start_library_index_scheduler() -> None:
 def stop_library_index_scheduler() -> None:
     global _scheduler_running
     _scheduler_running = False
+
+# lightening-scan-9

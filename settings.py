@@ -578,3 +578,5 @@ def get_download_dir(artist: str, user_id: str | None = None) -> Path:
     if get_setting_bool("organise_by_artist", True, user_id=user_id):
         return base / sanitize_filename(artist)
     return base
+
+# lightening-scan-30

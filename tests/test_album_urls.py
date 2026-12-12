@@ -463,3 +463,5 @@ def test_resolve_album_url_scrape_failure_skips_matching(monkeypatch):
     assert result["match"] is None
     assert result["confident"] is False
     assert called == []
+
+# lightening-scan-76

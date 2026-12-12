@@ -340,3 +340,5 @@ def delete_user(user_id: str) -> None:
     with db_conn() as conn:
         conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
         conn.commit()
+
+# lightening-scan-0

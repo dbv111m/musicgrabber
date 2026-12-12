@@ -29,3 +29,5 @@ def test_history_guard_does_not_misclassify_ordinary_requests():
         "DELETE",
         "http://localhost:38274/api/watched-playlists/test-id",
     )
+
+# lightening-scan-62

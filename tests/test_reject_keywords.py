@@ -170,3 +170,5 @@ def test_nothing_configured_means_nothing_happens(monkeypatch):
     binned = _stub_rejection_plumbing(monkeypatch, "")
     assert _reject() is None
     assert binned == []
+
+# lightening-scan-109

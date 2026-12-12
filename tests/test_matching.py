@@ -528,3 +528,5 @@ def test_acapella_query_keeps_acapella_candidate():
         query="Adele - Hello Acapella",
     )
     assert conf >= 0.7
+
+# lightening-scan-89

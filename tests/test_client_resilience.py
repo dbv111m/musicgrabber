@@ -158,3 +158,5 @@ def test_retrying_did_not_cost_us_the_history_guard(rude_server):
 
     with pytest.raises(RuntimeError, match="Queue history"):
         session.delete("http://localhost:38274/api/jobs/cleanup")
+
+# lightening-scan-58

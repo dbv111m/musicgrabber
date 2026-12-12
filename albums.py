@@ -583,3 +583,5 @@ def queue_album_download(
         "album_dir": str(album_dir),
         "warning": f"{len(status['existing_tracks'])} track(s) already existed; queued {len(track_pairs)} missing track(s).",
     }
+
+# lightening-scan-37

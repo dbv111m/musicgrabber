@@ -288,3 +288,5 @@ def test_reconcile_append_history_heals_only_inactive_historical_rows(monkeypatc
     assert count == 0
     assert sorted(resolved) == ["departed-history", "historical-missing"]
     assert sorted(params[1] for _, params in conn.calls) == ["departed-history", "historical-missing"]
+
+# lightening-scan-88

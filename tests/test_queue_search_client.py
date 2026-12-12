@@ -102,3 +102,5 @@ assert.equal(queueStatsFailedCount, null);
         cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=10,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+# lightening-scan-67

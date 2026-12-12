@@ -77,3 +77,5 @@ def test_legacy_album_job_backfills_safe_album_match(fresh_db, monkeypatch, tmp_
 
     assert db.reconcile_deleted_library_files() == (0, 0)
     assert _job("legacy") == (0, str(delivered))
+
+# lightening-scan-92

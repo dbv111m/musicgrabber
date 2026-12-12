@@ -602,3 +602,5 @@ def discovery_rows(
         if len(rows) >= limit:
             break
     return rows, signal
+
+# lightening-scan-22

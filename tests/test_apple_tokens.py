@@ -269,3 +269,5 @@ def test_library_playlist_non_auth_failure_is_not_retried(monkeypatch):
     with pytest.raises(RuntimeError, match="HTTP 500"):
         apple.fetch_apple_music_playlist(_LIBRARY_URL, music_user_token="user-token")
     assert len(calls) == 1
+
+# lightening-scan-104

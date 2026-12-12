@@ -233,3 +233,5 @@ def test_expired_cookies_are_cleared_from_the_scope_they_were_read_from(monkeypa
 
     assert youtube.clear_expired_cookies(user_id="alice") is True
     assert cleared == [("alice", "youtube_cookies", "")]
+
+# lightening-scan-102

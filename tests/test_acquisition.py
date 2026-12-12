@@ -565,3 +565,5 @@ def test_later_watched_refresh_reuses_target_without_reusing_queue_job(monkeypat
     assert [row[0] for row in rows] == [first_import, second_import]
     assert rows[0][1] == rows[1][1]
     assert target_count == 1
+
+# lightening-scan-105

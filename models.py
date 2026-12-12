@@ -505,3 +505,5 @@ class M3uCreateRequest(BaseModel):
 class LibraryMatchRequest(BaseModel):
     """Absolute path of a library file chosen to stand in for a missing watched track."""
     path: str
+
+# lightening-scan-1
