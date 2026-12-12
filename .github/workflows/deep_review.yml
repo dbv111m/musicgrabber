@@ -1,0 +1,77 @@
+name: Deep review
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'База: ревью изменений после этого тега/SHA (пусто = последний релиз-тег)'
+        required: false
+        default: ''
+      model:
+        description: 'Модель tooken.club для ревью'
+        required: false
+        default: 'openai/claude-opus-5-5'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  deep_review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare base/head branches
+        env:
+          BASE_INPUT: ${{ inputs.base }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "deep-review-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          if [ -z "$BASE_INPUT" ]; then
+            BASE=$(git describe --tags --abbrev=0)
+          else
+            BASE="$BASE_INPUT"
+          fi
+          echo "REVIEving $BASE -> ${{ github.sha }}"
+          git branch -f deep-review-base "$BASE"
+          git branch -f deep-review-head "${{ github.sha }}"
+          git push --force origin deep-review-base deep-review-head
+
+      - name: Create service PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_URL=$(gh pr create --base deep-review-base --head deep-review-head \
+            --title "Deep review: изменения с ${{ inputs.base || 'последнего тега' }}" \
+            --body "Служебный PR для глубокого ревью. Закроется автоматически после находок.")
+          echo "PR_URL=$PR_URL" >> "$GITHUB_ENV"
+
+      - name: PR Agent review (strong model)
+        run: |
+          docker run --rm \
+            -e GITHUB_TOKEN="${{ github.token }}" \
+            -e GITHUB__USER_TOKEN="${{ github.token }}" \
+            -e OPENAI_KEY="${{ secrets.TC_API_KEY }}" \
+            -e OPENAI_API_KEY="${{ secrets.TC_API_KEY }}" \
+            -e OPENAI.API_BASE="https://tooken.club/v1" \
+            -e OPENAI_API_BASE="https://tooken.club/v1" \
+            -e CONFIG.MODEL="${{ inputs.model }}" \
+            -e CONFIG__MODEL="${{ inputs.model }}" \
+            -e CONFIG.CUSTOM_MODEL_MAX_TOKENS="128000" \
+            -e CONFIG__CUSTOM_MODEL_MAX_TOKENS="128000" \
+            -e CONFIG.PUBLISH_OUTPUT="true" \
+            -e PR_REVIEWER.EXTRA_INSTRUCTIONS="Глубокое ревью всего кода: безопасность, корректность, утечки ресурсов, ошибки обработки, качество API. Пиши по-русски." \
+            pragent/pr-agent@sha256:efc0620032694a336ab3d66720fed59507f5098c0a403244e200b1d976538007 \
+            --pr_url "$PR_URL" review
+
+      - name: Close service PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUM=$(echo "$PR_URL" | grep -oE '[0-9]+$')
+          gh pr close "$PR_NUM" --comment "Глубокое ревью завершено — находки в комментариях выше. Служебный PR закрыт автоматически." || true
