@@ -10,7 +10,7 @@ on:
       model:
         description: 'Модель tooken.club для ревью'
         required: false
-        default: 'openai/claude-opus-5-5'
+        default: 'openai/gpt-6.2-sol'
 
 permissions:
   contents: write
@@ -63,6 +63,10 @@ jobs:
             -e CONFIG__MODEL="${{ inputs.model }}" \
             -e CONFIG.CUSTOM_MODEL_MAX_TOKENS="128000" \
             -e CONFIG__CUSTOM_MODEL_MAX_TOKENS="128000" \
+            -e CONFIG.REASONING_EFFORT="high" \
+            -e CONFIG__REASONING_EFFORT="high" \
+            -e CONFIG.ADDITIONAL_REASONING_EFFORT_MODELS="openai/gpt-6.2-sol" \
+            -e CONFIG__ADDITIONAL_REASONING_EFFORT_MODELS="openai/gpt-6.2-sol" \
             -e CONFIG.PUBLISH_OUTPUT="true" \
             -e PR_REVIEWER.EXTRA_INSTRUCTIONS="Глубокое ревью всего кода: безопасность, корректность, утечки ресурсов, ошибки обработки, качество API. Пиши по-русски." \
             pragent/pr-agent@sha256:efc0620032694a336ab3d66720fed59507f5098c0a403244e200b1d976538007 \
