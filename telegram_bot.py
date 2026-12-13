@@ -2207,7 +2207,7 @@ async def handle_search_query(update: Update, context: ContextTypes.DEFAULT_TYPE
     await context.bot.send_chat_action(chat_id=chat_id, action=ChatAction.TYPING)
 
     # Send searching message
-    status_msg = await message.reply_text(f"🔍 Ищу: <b>{query}</b>...", parse_mode="HTML")
+    status_msg = await message.reply_text(f"🔍 Ищу: <b>{html.escape(query)}</b>...", parse_mode="HTML")
 
     # Get user settings
     settings = get_user_settings(chat_id)
@@ -3015,7 +3015,7 @@ async def callback_search_history(update: Update, context: ContextTypes.DEFAULT_
     if not isinstance(msg, Message):
         await query.answer("Ошибка: сообщение недоступно.")
         return
-    status_msg = await msg.reply_text(f"🔍 Ищу: <b>{query_text}</b>...", parse_mode="HTML")
+    status_msg = await msg.reply_text(f"🔍 Ищу: <b>{html.escape(query_text)}</b>...", parse_mode="HTML")
 
     cached = get_cached_search(query_text)
     if cached:
@@ -3174,7 +3174,7 @@ async def callback_retry(update: Update, context: ContextTypes.DEFAULT_TYPE):
             response.raise_for_status()
     except Exception as e:
         logger.error(f"Retry error: {e}")
-        await query.edit_message_text(f"❌ Не удалось повторить: {format_error(str(e))}", parse_mode="HTML")
+        await query.edit_message_text(f"❌ Не удалось повторить: {html.escape(format_error(str(e)))}", parse_mode="HTML")
         return
 
     asyncio.create_task(_watch_job(job_id, chat_id, query.message, title))
@@ -3225,7 +3225,7 @@ async def callback_cancel(update: Update, context: ContextTypes.DEFAULT_TYPE):
             response.raise_for_status()
     except Exception as e:
         logger.error(f"Cancel error: {e}")
-        await query.edit_message_text(f"❌ Не удалось отменить: {e}", parse_mode="HTML")
+        await query.edit_message_text(f"❌ Не удалось отменить: {html.escape(str(e))}", parse_mode="HTML")
         return
 
     await query.edit_message_text(
