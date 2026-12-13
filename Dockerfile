@@ -14,9 +14,9 @@ RUN pip install --prefix=/install --no-cache-dir \
 # ==== Runtime ====
 FROM python:3.12-slim
 
-# curl — для автообновлений yt-dlp/obscura (apt-слой без списков пакетов)
+# curl — для автообновлений yt-dlp/obscura (apt-слой без списков; libchromaprint убран — тянул debian-ffmpeg, кодом не используется)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl gosu tini libchromaprint-tools \
+    curl gosu tini \
     && rm -rf /var/lib/apt/lists/*
 
 # Static ffmpeg+ffprobe: раньше ffmpeg тянули из apt (~350МБ с библиотеками),
