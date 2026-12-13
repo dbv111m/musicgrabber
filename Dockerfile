@@ -21,6 +21,22 @@ RUN ARCH=$(dpkg --print-architecture) && \
         -o /usr/local/bin/yt-dlp && \
     chmod a+rx /usr/local/bin/yt-dlp
 
+# Obscura: lightweight headless browser (~78MB single binary, CDP-compatible).
+# Serves 127.0.0.1:9222 (started in entrypoint.sh when OBSCURA_SERVE=true) and
+# replaces heavyweight Chromium installs for the Amazon/Spotify scrapers:
+# point BROWSER_ENDPOINT at http://127.0.0.1:9222 (deep review plan 2026-12-12).
+RUN ARCH=$(dpkg --print-architecture) && \
+    if [ "$ARCH" = "arm64" ]; then \
+        OBSCURA_TAR="obscura-aarch64-linux.tar.gz"; \
+    else \
+        OBSCURA_TAR="obscura-x86_64-linux.tar.gz"; \
+    fi && \
+    curl -L "https://github.com/h4ckf0r0day/obscura/releases/latest/download/${OBSCURA_TAR}" \
+        -o /tmp/obscura.tar.gz && \
+    tar xzf /tmp/obscura.tar.gz -C /usr/local/bin obscura && \
+    chmod a+rx /usr/local/bin/obscura && \
+    rm -f /tmp/obscura.tar.gz
+
 # yt-dlp needs a JavaScript runtime to solve YouTube's player challenges. Without
 # one it still works, sort of, but YouTube hands back a reduced format list and
 # perfectly available tracks fail with "requested format is not available".

@@ -23,6 +23,10 @@ services:
       # Required paths
       - MUSIC_DIR=/music
       - DB_PATH=/data/music_grabber.db
+      # Built-in Obscura headless browser serves CDP on 127.0.0.1:9222
+      # (entrypoint, OBSCURA_SERVE=false to disable). Point at an external
+      # browserless instead if you prefer: http://host.docker.internal:3000
+      - BROWSER_ENDPOINT=http://127.0.0.1:9222
       # Optional: serve behind a reverse-proxy subpath (proxy must strip the prefix)
       # - ROOT_PATH=/musicgrabber
       # Optional: custom bind (defaults to 0.0.0.0:8080 if unset).

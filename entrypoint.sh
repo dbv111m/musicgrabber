@@ -42,6 +42,15 @@ if [ "${YTDLP_AUTO_UPDATE:-true}" = "true" ]; then
     fi
 fi
 
+# Obscura: встроенный лёгкий headless-браузер (CDP на 127.0.0.1:9222) для
+# Amazon/Spotify скрейперов — вместо внешнего browserless. Скрипты подключаются
+# через BROWSER_ENDPOINT=http://127.0.0.1:9222. OBSCURA_SERVE=false отключает
+# (тогда задайте внешний BROWSER_ENDPOINT сами).
+if [ "${OBSCURA_SERVE:-true}" = "true" ]; then
+    echo "  Obscura: starting headless browser daemon on 127.0.0.1:9222"
+    obscura serve --port 9222 &
+fi
+
 # Only do user/group setup if not running as root (PUID/PGID specified)
 if [ "$PUID" != "0" ] || [ "$PGID" != "0" ]; then
     echo "  Running as UID: $PUID / GID: $PGID"
