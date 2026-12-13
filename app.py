@@ -2019,7 +2019,10 @@ def get_score_rationale(job_id: str, http_request: Request):
         job = conn.execute("SELECT user_id FROM jobs WHERE id = ?", (job_id,)).fetchone()
         if not job:
             raise HTTPException(status_code=404, detail="Job not found")
-        if not is_admin and job["user_id"] and job["user_id"] != user_id:
+        # NULL user_id = legacy admin-джоба: не-админ её не читает
+        # (deep review 2026-12-12: старое условие с `job["user_id"] and`
+        # пропускало NULL-строки для любого пользователя)
+        if not is_admin and (job["user_id"] or "") != user_id:
             raise HTTPException(status_code=403, detail="Not your job")
 
         row = conn.execute(

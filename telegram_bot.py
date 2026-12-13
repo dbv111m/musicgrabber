@@ -3156,9 +3156,14 @@ async def callback_retry(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     conn = get_db_connection()
-    row = conn.execute("SELECT title FROM bot_jobs WHERE job_id = ?", (job_id,)).fetchone()
+    row = conn.execute("SELECT title, chat_id FROM bot_jobs WHERE job_id = ?", (job_id,)).fetchone()
     conn.close()
-    title = (row["title"] if row else None) or "Трек"
+    # Ownership: кнопка отвечает только в чате, куда джоба была доставлена
+    # (deep review 2026-12-12: чужой job_id позволял перезапуск и доставку)
+    if row is None or str(row["chat_id"]) != str(chat_id):
+        await query.edit_message_text("❌ Задание не найдено.")
+        return
+    title = row["title"] or "Трек"
 
     try:
         async with httpx.AsyncClient(timeout=30) as client:
@@ -3198,6 +3203,18 @@ async def callback_cancel(update: Update, context: ContextTypes.DEFAULT_TYPE):
     assert query.data is not None
     job_id = query.data.split("_", 1)[1]
     await query.answer()
+
+    # Allowlist + ownership: коллбэк отрабатывает только для разрешённого
+    # чата и только по его собственной джобе (deep review 2026-12-12)
+    if not is_user_allowed(chat_id):
+        await query.answer("⛔️ Нет доступа")
+        return
+    conn = get_db_connection()
+    row = conn.execute("SELECT chat_id FROM bot_jobs WHERE job_id = ?", (job_id,)).fetchone()
+    conn.close()
+    if row is None or str(row["chat_id"]) != str(chat_id):
+        await query.edit_message_text("❌ Задание не найдено.")
+        return
 
     try:
         async with httpx.AsyncClient(timeout=30) as client:

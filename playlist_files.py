@@ -99,7 +99,17 @@ def resolve_m3u(user_id: str | None, rel: str, *, must_exist: bool = True) -> Pa
         (playlists_dir is not None and _inside(path, playlists_dir))
         or _norm(path.parent) == _norm(singles_dir)
     )
-    if not allowed or not _inside(path, music_dir):
+    # Физическая проверка по resolved-пути: лексическая пропускает
+    # symlink-каталог внутри плейлист-папки, ведущий наружу (deep review 2026-12-12)
+    resolved_path = Path(path).resolve()
+    resolved_playlists = Path(playlists_dir).resolve() if playlists_dir is not None else None
+    resolved_singles = Path(singles_dir).resolve() if singles_dir else None
+    resolved_music = Path(music_dir).resolve()
+    allowed_resolved = (
+        (resolved_playlists is not None and _inside(resolved_path, resolved_playlists))
+        or (resolved_singles is not None and _norm(resolved_path.parent) == _norm(resolved_singles))
+    ) and _inside(resolved_path, resolved_music)
+    if not allowed or not allowed_resolved or not _inside(path, music_dir):
         raise PlaylistFileError(400, "That file is outside the playlist folders")
     if path.is_symlink():
         raise PlaylistFileError(400, "Symlinked playlists are not editable")

@@ -570,7 +570,7 @@ def _validate_audio_integrity(file_path: Path) -> tuple[bool, str, float]:
         return False, "ffprobe returned invalid JSON", 0.0
 
     streams = info.get("streams") or []
-    audio_streams = [s for s in streams if (s.get("codec_type") == "audio" or s.get("codec_name"))]
+    audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
     if not audio_streams:
         return False, "No audio stream found", 0.0
 
