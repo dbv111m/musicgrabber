@@ -31,6 +31,9 @@ RUN ARCH=$(dpkg --print-architecture) && \
 COPY --from=denoland/deno:bin-2.9.7 /deno /usr/local/bin/deno
 
 # Install Python dependencies
+# apprise НЕ входит в образ: ленивый импорт в notifications.py, нужен
+# только для Apprise-каналов (план облегчения 2026-12-12). Нужен —
+# верните строку apprise~=1.9.3 в pip install.
 RUN pip install --no-cache-dir \
     fastapi~=0.128.0 \
     uvicorn[standard]~=0.40.0 \
@@ -38,7 +41,6 @@ RUN pip install --no-cache-dir \
     pydantic~=2.12.5 \
     mutagen~=1.47.0 \
     playwright~=1.58.0 \
-    apprise~=1.9.3 \
     bcrypt~=4.2.0 \
     pycryptodome~=3.23.0
 
