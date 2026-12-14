@@ -1559,6 +1559,16 @@ def test_email_notification(http_request: Request, body: TestEmailRequest = None
         supplied = getattr(body, key, None) if body else None
         return supplied if supplied is not None else _get_typed_setting(key, user_id=user_id)
 
+    # Exfil-guard (deep review 2026-12-12): смена адресата без явного пароля
+    # подтянула бы СОХРАНЁННЫЙ smtp_pass и отправила его на чужой сервер.
+    if body is not None:
+        conn_changed = any(
+            (getattr(body, k, None) or "") != ("" if (saved := _get_typed_setting(k, user_id=user_id)) is None else str(saved))
+            for k in ("smtp_host", "smtp_port", "smtp_tls")
+        )
+        if conn_changed and not (getattr(body, "smtp_pass", None) or "").strip():
+            raise HTTPException(status_code=400, detail="При смене SMTP-сервера укажите smtp_pass заново")
+
     success, message = send_test_email(
         smtp_host=supplied_or_saved("smtp_host"),
         smtp_port=supplied_or_saved("smtp_port"),
@@ -1895,6 +1905,9 @@ def accept_mismatch(mismatch_id: int, http_request: Request):
         ).fetchone()
         if not mismatch:
             raise HTTPException(status_code=404, detail="Mismatch not found")
+        # dict вместо sqlite3.Row: ниже используется mismatch.get() (deep review
+        # 2026-12-12: AttributeError на Row оставлял job навсегда queued)
+        mismatch = dict(mismatch)
 
         job_id = mismatch["job_id"]
         job = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
@@ -2370,19 +2383,27 @@ def search_artwork(artist: str, title: str = "", album: str = ""):
 
 
 @app.get("/api/search/trending")
-def search_trending(limit: int = 10, hours: int = 168):
+def search_trending(limit: int = 10, hours: int = 168, http_request: Request = None):
     """Return the most popular search queries from search_logs.
 
     Aggregates by lowercased query and returns the top ``limit`` queries by
-    search count over the last ``hours`` hours.
+    search count over the last ``hours`` hours. Non-admins see only their own
+    queries (deep review 2026-12-12: без скоупа возвращались чужие запросы).
     """
+    user_id = getattr(http_request.state, "user_id", None) if http_request else None
+    is_admin = getattr(http_request.state, "is_admin", True) if http_request else True
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
     with db_conn() as conn:
+        params: list = [cutoff]
+        scope_sql = ""
+        if not is_admin:
+            scope_sql = " AND user_id = ?"
+            params.append(user_id)
         rows = conn.execute(
             "SELECT query, COUNT(*) as cnt FROM search_logs "
-            "WHERE query IS NOT NULL AND query != '' AND created_at >= ? "
-            "GROUP BY lower(query) ORDER BY cnt DESC LIMIT ?",
-            (cutoff, limit),
+            "WHERE query IS NOT NULL AND query != '' AND created_at >= ?" + scope_sql +
+            " GROUP BY lower(query) ORDER BY cnt DESC LIMIT ?",
+            (*params, limit),
         ).fetchall()
     return {"trending": [{"query": r[0], "count": r[1]} for r in rows]}
 
@@ -7074,6 +7095,17 @@ def albums_download(body: AlbumDownloadRequest, http_request: Request):
     # refresh and queues the whole thing all over again.
     watch_artist_id = (body.watch_artist_id or "").strip()
     group_mbid = (body.release_group_mbid or "").strip() or release_mbid
+    if watch_artist_id:
+        # Authz (deep review 2026-12-12): запись разрешена только в watched
+        # artist из скоупа вызывающего, иначе чужой id -> чужая история
+        with db_conn() as conn:
+            conn.row_factory = sqlite3.Row
+            _wa_scope, _wa_params = _user_scope(user_id, http_request.state.is_admin)
+            if not conn.execute(
+                f"SELECT 1 FROM watched_artists WHERE id = ? AND {_wa_scope}",
+                (watch_artist_id, *_wa_params),
+            ).fetchone():
+                raise HTTPException(status_code=403, detail="Watched artist not found in your scope")
     if watch_artist_id:
         try:
             with db_conn() as conn:
