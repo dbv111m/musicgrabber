@@ -5,6 +5,8 @@ import queue
 import sqlite3
 import sys
 import threading
+
+import pytest
 from contextlib import contextmanager
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -529,6 +531,84 @@ def test_manual_cycle_never_calls_cross_source_selector(monkeypatch, tmp_path):
         ).fetchone() == ("failed", 1, "peer vanished")
     # One failure notice, from the cycle, not one per attempt.
     assert sent == [("error", "failed", "peer vanished")]
+
+
+def _manual_cycle_fixture(monkeypatch, tmp_path, name):
+    monkeypatch.setattr(db, "DB_PATH", tmp_path / f"{name}.db")
+    monkeypatch.setattr(db, "_DB_POOL_SIZE", 4)
+    monkeypatch.setattr(db, "_db_pool", queue.LifoQueue(maxsize=4))
+    monkeypatch.setattr(db, "_db_pool_created", 0)
+    monkeypatch.setattr(db, "_db_pool_lock", threading.Lock())
+    monkeypatch.setattr(acquisition, "db_conn", db.db_conn)
+    monkeypatch.setattr(downloads, "db_conn", db.db_conn)
+    db.init_db()
+
+    target_id = acquisition.ensure_acquisition_target(
+        owner_type="manual", owner_key="job-1", mode="manual",
+        artist="Artist", title="Track", user_id="user-1",
+    )
+    cycle = acquisition.begin_acquisition_cycle(target_id)
+    with db.db_conn() as conn:
+        conn.execute(
+            """INSERT INTO jobs
+               (id, video_id, artist, title, status, source,
+                acquisition_target_id, acquisition_cycle)
+               VALUES ('job-1', 'yt', 'Artist', 'Track', 'queued',
+                       'youtube', ?, ?)""",
+            (target_id, cycle),
+        )
+        conn.commit()
+    return target_id, cycle
+
+
+@pytest.mark.parametrize("requested", [True, False])
+def test_manual_cycle_forwards_cross_source_fallback_flag(monkeypatch, tmp_path, requested):
+    """POST /api/download spawns process_acquisition_cycle with
+    allow_cross_source_fallback=True. The cycle must accept that keyword
+    (a TypeError here kills the worker thread and leaves the job queued
+    forever) and hand it to process_download unchanged."""
+    target_id, cycle = _manual_cycle_fixture(monkeypatch, tmp_path, f"manual-flag-{requested}")
+    seen = {}
+
+    def fake_download(job_id, video_id, *args, **kwargs):
+        seen.update(kwargs)
+        downloads._update_job(job_id, status="completed", error=None)
+
+    monkeypatch.setattr(downloads, "process_download", fake_download)
+    _capture_notifications(monkeypatch)
+
+    downloads.process_acquisition_cycle(
+        "job-1",
+        _candidate("youtube", "yt", None),
+        "Artist",
+        "Track",
+        target_id=target_id,
+        cycle=cycle,
+        automatic=False,
+        convert_audio=False,
+        allow_cross_source_fallback=requested,
+    )
+
+    assert seen["allow_cross_source_fallback"] is requested
+
+
+def test_manual_cycle_cross_source_fallback_defaults_off(monkeypatch, tmp_path):
+    target_id, cycle = _manual_cycle_fixture(monkeypatch, tmp_path, "manual-default")
+    seen = {}
+
+    def fake_download(job_id, video_id, *args, **kwargs):
+        seen.update(kwargs)
+        downloads._update_job(job_id, status="completed", error=None)
+
+    monkeypatch.setattr(downloads, "process_download", fake_download)
+    _capture_notifications(monkeypatch)
+
+    downloads.process_acquisition_cycle(
+        "job-1", _candidate("youtube", "yt", None), "Artist", "Track",
+        target_id=target_id, cycle=cycle, automatic=False, convert_audio=False,
+    )
+
+    assert seen["allow_cross_source_fallback"] is False
 
 
 def test_later_watched_refresh_reuses_target_without_reusing_queue_job(monkeypatch, tmp_path):

@@ -1080,6 +1080,7 @@ def process_acquisition_cycle(
     skip_dupe_check: bool = False,
     custom_subdir: str | None = None,
     original_youtube_video_id: str | None = None,
+    allow_cross_source_fallback: bool = False,
 ) -> None:
     """Run one bounded candidate cycle and persist every source leg.
 
@@ -1170,7 +1171,7 @@ def process_acquisition_cycle(
                         skip_dupe_check=skip_dupe_check,
                         custom_subdir=custom_subdir,
                         fallback_allowed_sources=allowed_sources,
-                        allow_cross_source_fallback=False,
+                        allow_cross_source_fallback=allow_cross_source_fallback,
                     )
         except Exception as exc:
             _update_job(
